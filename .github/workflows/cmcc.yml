@@ -14,10 +14,6 @@ name: cmcc
 on:
   schedule:
     - cron: "23 0 * * *"
-    - cron: "17 1 * * 3"
-    - cron: "17 1 * * 1"
-    - cron: "37 1 * * *"
-    - cron: "55 23 * * *"
   workflow_dispatch:
 
 # 同一账号并发会互踢会话，所有任务串行
