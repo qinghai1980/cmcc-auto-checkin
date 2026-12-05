@@ -1,0 +1,32 @@
+name: 凭证验证（dry-run）
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  dry-run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -q -r requirements.txt
+      - name: 检查凭证
+        env:
+          CMCC_APP_TOKEN: ${{ secrets.CMCC_APP_TOKEN }}
+          CMCC_PHONE: ${{ secrets.CMCC_PHONE }}
+          CMCC_PROVINCE_CODE: ${{ secrets.CMCC_PROVINCE_CODE }}
+          CMCC_CITY_CODE: ${{ secrets.CMCC_CITY_CODE }}
+          CMCC_SESSION_TEMPLATE: ${{ secrets.CMCC_SESSION_TEMPLATE }}
+        run: |
+          if [ -z "$CMCC_APP_TOKEN" ] || [ -z "$CMCC_PHONE" ]; then
+            echo "::error::缺少 Secret：CMCC_APP_TOKEN / CMCC_PHONE"
+            exit 1
+          fi
+          python cmcc_sign.py --dry-run --tasks
