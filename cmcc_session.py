@@ -57,6 +57,9 @@ import os
 import random
 import re
 import ssl
+
+if not hasattr(ssl, "OP_LEGACY_SERVER_CONNECT"):
+    ssl.OP_LEGACY_SERVER_CONNECT = 0x4
 import sys
 import tempfile
 import time
@@ -75,8 +78,8 @@ SALT = "Leadeon/SecurityOrganization"
 REQ_KEY, REQ_IV = b"tVkdaRWRY0ZkV1Vr", b"VjFSQ1ZtVkQxRTlQ"
 RESP_KEY = b"RYV0hCV1lV25KYVJ"
 TOK_KEY, TOK_IV = b"bAIgvwAuA4tbDr9d", b"9791027341711819"
-UA = "ChinaMobile/12.5.5 (iPhone; iOS 26.7.1; Scale/3.00)"
-REFRESH_PATH = "/biz-orange/LN/uamonekeylogin/autoLogin"
+UA = "okhttp/3.14.9 ChinaMobile/12.5.6 (Linux; Android 10; YAL-AL00)"
+REFRESH_PATH = "/biz-orange/LN/uamrandcodelogin/autoLogin"
 
 # 服务端明确表示「本次登录不可继续」的返回码 → (原因, 处置建议)
 DEAD_CODES = {
@@ -191,8 +194,9 @@ def build_headers(url: str, plain: str, cookie: str, xk: str) -> dict:
         "x-sign": hashlib.md5(f"{token}_{ts}_{nonce}_{jsid}".encode()).hexdigest(),
         "x-nonce": nonce,
         "x-token": token,
-        "Accept-Encoding": "deflate",
-        "Content-Type": "application/Json",
+        "Accept-Encoding": "gzip",
+        "Content-Type": "application/json; charset=utf-8",
+        "Connection": "Keep-Alive",
         "x-time": ts,
         "User-Agent": UA,
         "Cookie": cookie,
