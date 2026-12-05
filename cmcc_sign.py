@@ -130,7 +130,7 @@ class Config:
         self.province_code = env.get("CMCC_PROVINCE_CODE", file_cfg.get("province_code", "731"))
         self.city_code = env.get("CMCC_CITY_CODE", file_cfg.get("city_code", "0731"))
         self.carrier_operator = file_cfg.get("carrier_operator", "002")
-        self.app_version_code = file_cfg.get("app_version_code", "12.5.2")
+        self.app_version_code = file_cfg.get("app_version_code", "12.5.6")
         self.activity_id = env.get("CMCC_ACTIVITY_ID", file_cfg.get("activity_id", "1021122301"))
         self.channel_id = env.get("CMCC_CHANNEL_ID", file_cfg.get("channel_id", "P00000109876"))
         self.serverchan_sendkey = env.get("CMCC_SERVERCHAN_SENDKEY", file_cfg.get("serverchan_sendkey", ""))
